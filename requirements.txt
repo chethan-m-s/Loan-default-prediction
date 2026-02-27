@@ -1,8 +1,11 @@
 numpy
 pandas
-scikit-learn
+scikit-learn==1.5.2
 xgboost
 joblib
 shap
-streamlit(optional)
-Flask(preferred)
+Flask
+Flask-Cors
+SQLAlchemy
+matplotlib
+dill

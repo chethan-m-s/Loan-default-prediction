@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanSense — Loan Risk Assessment</title>
+  <meta name="description"
+    content="AI-powered loan default prediction with real-time risk assessment and SHAP explainability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="15" stroke="url(#lg)" stroke-width="2" />
+          <path d="M10 22l4-8 4 6 3-4" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#3B82F6" />
+              <stop offset="1" stop-color="#8B5CF6" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">LoanSense</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" id="navHome" onclick="showView('landing')">Home</button>
+      <button class="nav-btn" id="navHistory" onclick="loadHistory()">History</button>
+    </nav>
+  </header>
+
+  <!-- ── LANDING VIEW ────────────────────────────────────────────────────────── -->
+  <main id="viewLanding" class="view active">
+    <section class="hero">
+      <div class="hero-badge">AI-Powered Risk Assessment</div>
+      <h1 class="hero-title">Predict Loan Default <br /><span class="gradient-text">Before It Happens</span></h1>
+      <p class="hero-subtitle">Advanced machine learning with SHAP explainability to assess loan eligibility and
+        portfolio risk in real time.</p>
+    </section>
+
+    <section class="mode-cards">
+      <div class="mode-card" id="cardPreloan" onclick="showView('preloan')">
+        <div class="mode-card-icon pre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path
+              d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <div class="mode-card-label">Pre-Loan</div>
+        <div class="mode-card-title">Eligibility Check</div>
+        <div class="mode-card-desc">Screen new applicants instantly. Input basic financial details to assess loan
+          eligibility before approval.</div>
+        <div class="mode-card-meta"><span class="meta-tag">7 fields</span><span class="meta-tag">Logistic
+            Regression</span></div>
+        <div class="mode-card-arrow">→</div>
+      </div>
+
+      <div class="mode-card" id="cardPostloan" onclick="showView('postloan')">
+        <div class="mode-card-icon post">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <div class="mode-card-label">Post-Loan</div>
+        <div class="mode-card-title">Default Monitoring</div>
+        <div class="mode-card-desc">Monitor issued loans and portfolio risk. Get real-time default probability with SHAP
+          explanations.</div>
+        <div class="mode-card-meta"><span class="meta-tag">13 fields</span><span class="meta-tag">Stacking
+            Ensemble</span></div>
+        <div class="mode-card-arrow">→</div>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-item">
+        <div class="stat-value">2</div>
+        <div class="stat-label">Prediction Modes</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value">76</div>
+        <div class="stat-label">Features Analysed</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value">SHAP</div>
+        <div class="stat-label">Explainability</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Risk Bands</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── PRE-LOAN FORM VIEW ──────────────────────────────────────────────────── -->
+  <main id="viewPreloan" class="view">
+    <div class="form-page">
+      <div class="form-header">
+        <button class="back-btn" onclick="showView('landing')">← Back</button>
+        <div>
+          <div class="form-badge pre">Pre-Loan Eligibility</div>
+          <h2 class="form-title">Applicant Assessment</h2>
+          <p class="form-subtitle">Enter the applicant's financial details to predict loan eligibility.</p>
+        </div>
+      </div>
+
+      <form id="formPreloan" class="loan-form" onsubmit="submitForm(event,'preloan')">
+        <div class="form-grid">
+          <div class="field-group">
+            <label>Loan Amount ($)</label>
+            <input type="number" name="loan_amnt" placeholder="e.g. 15000" min="500" max="40000" required />
+          </div>
+          <div class="field-group">
+            <label>Loan Term</label>
+            <select name="term" required>
+              <option value="">Select term</option>
+              <option value="36 months">36 months</option>
+              <option value="60 months">60 months</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Interest Rate (%)</label>
+            <input type="number" name="int_rate" placeholder="e.g. 13.5" step="0.01" min="0" max="50" required />
+          </div>
+          <div class="field-group">
+            <label>Monthly Installment ($)</label>
+            <input type="number" name="installment" placeholder="e.g. 510" step="0.01" min="0" required />
+          </div>
+          <div class="field-group">
+            <label>Loan Grade</label>
+            <select name="grade" required>
+              <option value="">Select grade</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="G">G</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Sub-Grade</label>
+            <select name="sub_grade" required>
+              <option value="">Select sub-grade</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="A3">A3</option>
+              <option value="A4">A4</option>
+              <option value="A5">A5</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="B3">B3</option>
+              <option value="B4">B4</option>
+              <option value="B5">B5</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+              <option value="C3">C3</option>
+              <option value="C4">C4</option>
+              <option value="C5">C5</option>
+              <option value="D1">D1</option>
+              <option value="D2">D2</option>
+              <option value="D3">D3</option>
+              <option value="D4">D4</option>
+              <option value="D5">D5</option>
+              <option value="E1">E1</option>
+              <option value="E2">E2</option>
+              <option value="E3">E3</option>
+              <option value="E4">E4</option>
+              <option value="E5">E5</option>
+              <option value="F1">F1</option>
+              <option value="F2">F2</option>
+              <option value="F3">F3</option>
+              <option value="F4">F4</option>
+              <option value="F5">F5</option>
+              <option value="G1">G1</option>
+              <option value="G2">G2</option>
+              <option value="G3">G3</option>
+              <option value="G4">G4</option>
+              <option value="G5">G5</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Employment Length</label>
+            <select name="emp_length" required>
+              <option value="">Select tenure</option>
+              <option value="&lt; 1 year">&lt; 1 year</option>
+              <option value="1 year">1 year</option>
+              <option value="2 years">2 years</option>
+              <option value="3 years">3 years</option>
+              <option value="4 years">4 years</option>
+              <option value="5 years">5 years</option>
+              <option value="6 years">6 years</option>
+              <option value="7 years">7 years</option>
+              <option value="8 years">8 years</option>
+              <option value="9 years">9 years</option>
+              <option value="10+ years">10+ years</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Home Ownership</label>
+            <select name="home_ownership" required>
+              <option value="">Select ownership</option>
+              <option value="RENT">Rent</option>
+              <option value="OWN">Own</option>
+              <option value="MORTGAGE">Mortgage</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Annual Income ($)</label>
+            <input type="number" name="annual_inc" placeholder="e.g. 60000" min="0" required />
+          </div>
+          <div class="field-group">
+            <label>Verification Status</label>
+            <select name="verification_status" required>
+              <option value="">Select status</option>
+              <option value="Verified">Verified</option>
+              <option value="Source Verified">Source Verified</option>
+              <option value="Not Verified">Not Verified</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Loan Purpose</label>
+            <select name="purpose" required>
+              <option value="">Select purpose</option>
+              <option value="credit_card">Credit Card</option>
+              <option value="debt_consolidation">Debt Consolidation</option>
+              <option value="home_improvement">Home Improvement</option>
+              <option value="major_purchase">Major Purchase</option>
+              <option value="medical">Medical</option>
+              <option value="small_business">Small Business</option>
+              <option value="car">Car</option>
+              <option value="vacation">Vacation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>DTI Ratio</label>
+            <input type="number" name="dti" placeholder="e.g. 18.5" step="0.01" min="0" max="100" required />
+          </div>
+          <div class="field-group">
+            <label>FICO Score (Low)</label>
+            <input type="number" name="fico_range_low" placeholder="e.g. 690" min="300" max="850" required />
+          </div>
+          <div class="field-group">
+            <label>FICO Score (High)</label>
+            <input type="number" name="fico_range_high" placeholder="e.g. 694" min="300" max="850" required />
+          </div>
+        </div>
+        <button type="submit" class="predict-btn" id="btnPreloan">
+          <span class="btn-text">Predict Eligibility</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ── POST-LOAN FORM VIEW ─────────────────────────────────────────────────── -->
+  <main id="viewPostloan" class="view">
+    <div class="form-page">
+      <div class="form-header">
+        <button class="back-btn" onclick="showView('landing')">← Back</button>
+        <div>
+          <div class="form-badge post">Post-Loan Monitoring</div>
+          <h2 class="form-title">Default Risk Assessment</h2>
+          <p class="form-subtitle">Analyse an issued loan's default probability with full SHAP explanation.</p>
+        </div>
+      </div>
+
+      <form id="formPostloan" class="loan-form" onsubmit="submitForm(event,'postloan')">
+        <div class="form-grid">
+          <div class="field-group">
+            <label>Loan Amount ($)</label>
+            <input type="number" name="loan_amnt" placeholder="e.g. 15000" min="500" max="40000" required />
+          </div>
+          <div class="field-group">
+            <label>Loan Term</label>
+            <select name="term" required>
+              <option value="">Select term</option>
+              <option value="36 months">36 months</option>
+              <option value="60 months">60 months</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Interest Rate (%)</label>
+            <input type="number" name="int_rate" placeholder="e.g. 13.5" step="0.01" min="0" max="50" required />
+          </div>
+          <div class="field-group">
+            <label>Monthly Installment ($)</label>
+            <input type="number" name="installment" placeholder="e.g. 510" step="0.01" min="0" required />
+          </div>
+          <div class="field-group">
+            <label>Loan Grade</label>
+            <select name="grade" required>
+              <option value="">Select grade</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="G">G</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Sub-Grade</label>
+            <select name="sub_grade" required>
+              <option value="">Select sub-grade</option>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="A3">A3</option>
+              <option value="A4">A4</option>
+              <option value="A5">A5</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="B3">B3</option>
+              <option value="B4">B4</option>
+              <option value="B5">B5</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+              <option value="C3">C3</option>
+              <option value="C4">C4</option>
+              <option value="C5">C5</option>
+              <option value="D1">D1</option>
+              <option value="D2">D2</option>
+              <option value="D3">D3</option>
+              <option value="D4">D4</option>
+              <option value="D5">D5</option>
+              <option value="E1">E1</option>
+              <option value="E2">E2</option>
+              <option value="E3">E3</option>
+              <option value="E4">E4</option>
+              <option value="E5">E5</option>
+              <option value="F1">F1</option>
+              <option value="F2">F2</option>
+              <option value="F3">F3</option>
+              <option value="F4">F4</option>
+              <option value="F5">F5</option>
+              <option value="G1">G1</option>
+              <option value="G2">G2</option>
+              <option value="G3">G3</option>
+              <option value="G4">G4</option>
+              <option value="G5">G5</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Home Ownership</label>
+            <select name="home_ownership" required>
+              <option value="">Select ownership</option>
+              <option value="RENT">Rent</option>
+              <option value="OWN">Own</option>
+              <option value="MORTGAGE">Mortgage</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Annual Income ($)</label>
+            <input type="number" name="annual_inc" placeholder="e.g. 60000" min="0" required />
+          </div>
+          <div class="field-group">
+            <label>Verification Status</label>
+            <select name="verification_status" required>
+              <option value="">Select status</option>
+              <option value="Verified">Verified</option>
+              <option value="Source Verified">Source Verified</option>
+              <option value="Not Verified">Not Verified</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Loan Purpose</label>
+            <select name="purpose" required>
+              <option value="">Select purpose</option>
+              <option value="credit_card">Credit Card</option>
+              <option value="debt_consolidation">Debt Consolidation</option>
+              <option value="home_improvement">Home Improvement</option>
+              <option value="major_purchase">Major Purchase</option>
+              <option value="medical">Medical</option>
+              <option value="small_business">Small Business</option>
+              <option value="car">Car</option>
+              <option value="vacation">Vacation</option>
+              <option value="moving">Moving</option>
+              <option value="house">House</option>
+              <option value="wedding">Wedding</option>
+              <option value="educational">Educational</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>DTI Ratio</label>
+            <input type="number" name="dti" placeholder="e.g. 18.5" step="0.01" min="0" max="100" required />
+          </div>
+          <div class="field-group">
+            <label>FICO Score (Low)</label>
+            <input type="number" name="fico_range_low" placeholder="e.g. 690" min="300" max="850" required />
+          </div>
+          <div class="field-group">
+            <label>FICO Score (High)</label>
+            <input type="number" name="fico_range_high" placeholder="e.g. 694" min="300" max="850" required />
+          </div>
+        </div>
+        <button type="submit" class="predict-btn" id="btnPostloan">
+          <span class="btn-text">Predict Default Risk</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ── RESULT VIEW ─────────────────────────────────────────────────────────── -->
+  <main id="viewResult" class="view">
+    <div class="result-page">
+      <div class="result-header">
+        <button class="back-btn" id="resultBackBtn" onclick="goBackFromResult()">← New Prediction</button>
+        <div class="result-mode-badge" id="resultModeBadge"></div>
+      </div>
+
+      <div class="result-grid">
+        <!-- Gauge Card -->
+        <div class="result-card gauge-card">
+          <div class="card-title">Default Probability</div>
+          <div class="gauge-wrapper">
+            <svg class="gauge-svg" viewBox="0 0 200 200">
+              <circle class="gauge-track" cx="100" cy="100" r="80" />
+              <circle class="gauge-fill" id="gaugeFill" cx="100" cy="100" r="80" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-value" id="gaugeValue">–</div>
+              <div class="gauge-label">probability</div>
+            </div>
+          </div>
+          <div class="risk-badge-wrap">
+            <div class="risk-badge" id="riskBadge">–</div>
+          </div>
+        </div>
+
+        <!-- SHAP Card -->
+        <div class="result-card shap-card">
+          <div class="card-title">Top Contributing Factors</div>
+          <div class="shap-subtitle">SHAP values — impact on default probability</div>
+          <div class="shap-chart" id="shapChart">
+            <div class="shap-empty">No SHAP data available</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <button class="action-btn primary" onclick="goBackFromResult()">Make Another Prediction</button>
+        <button class="action-btn secondary" onclick="loadHistory()">View History</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── HISTORY VIEW ────────────────────────────────────────────────────────── -->
+  <main id="viewHistory" class="view">
+    <div class="history-page">
+      <div class="history-header">
+        <button class="back-btn" onclick="showView('landing')">← Back</button>
+        <h2 class="form-title">Prediction History</h2>
+        <p class="form-subtitle">Last 20 predictions logged to database.</p>
+      </div>
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mode</th>
+              <th>Probability</th>
+              <th>Risk</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="5" class="history-empty">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── TOAST ───────────────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+
+</html>
