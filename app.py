@@ -40,14 +40,14 @@ def _save_prediction(mode: str, input_dict: dict, result: dict):
 
 PRE_LOAN_REQUIRED = [
     "loan_amnt", "term", "int_rate", "installment",
-    "grade", "sub_grade", "emp_length", "home_ownership",
+    "emp_length", "home_ownership",
     "annual_inc", "verification_status", "purpose",
     "dti", "fico_range_low", "fico_range_high"
 ]
 
 POST_LOAN_REQUIRED = [
     "loan_amnt", "term", "int_rate", "installment",
-    "grade", "sub_grade", "home_ownership",
+    "home_ownership",
     "annual_inc", "verification_status", "purpose",
     "dti", "fico_range_low", "fico_range_high"
 ]

@@ -176,6 +176,12 @@ def predict_postloan(input_dict: dict) -> dict:
     Full post-loan pipeline:
       raw dict → align columns → fill NaN → preprocess → select 76 features → stacking model
     """
+    # Auto-derive grade and sub_grade from interest rate
+    int_rate = float(input_dict.get('int_rate', 12.0))
+    grade, sub_grade = _infer_grade_subgrade(int_rate)
+    input_dict['grade'] = grade
+    input_dict['sub_grade'] = sub_grade
+
     # 1. Align to raw feature columns
     df_raw = pd.DataFrame([input_dict])
     df_aligned = df_raw.reindex(columns=raw_feature_columns, fill_value=np.nan)
